@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <meta name="description" content="ChoreQuest turns household chores into fun adventures for kids! Earn points, complete quests, unlock rewards." />
+    <title>ChoreQuest - Turn Chores Into Adventures!</title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script>
+      // Theme persistence
+      (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      }
+    </script>
+    <style>
+      /* Intersection Observer animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-scale.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Floating elements */
+      @keyframes float-slow {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(5deg); }
+      }
+      @keyframes float-medium {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-15px) rotate(-5deg); }
+      }
+      @keyframes float-fast {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(3deg); }
+      }
+      .float-slow { animation: float-slow 6s ease-in-out infinite; }
+      .float-medium { animation: float-medium 4s ease-in-out infinite; }
+      .float-fast { animation: float-fast 3s ease-in-out infinite; }
+
+      /* Gradient text */
+      .gradient-text {
+        background: linear-gradient(135deg, oklch(55% 0.25 265), oklch(62% 0.26 300));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      [data-theme="dark"] .gradient-text {
+        background: linear-gradient(135deg, oklch(70% 0.25 300), oklch(75% 0.2 195));
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      /* Hero background animation */
+      .hero-bg {
+        background:
+          radial-gradient(circle at 20% 80%, oklch(55% 0.25 265 / 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, oklch(62% 0.26 300 / 0.1) 0%, transparent 50%),
+          radial-gradient(circle at 50% 50%, oklch(75% 0.2 195 / 0.05) 0%, transparent 70%);
+      }
+      [data-theme="dark"] .hero-bg {
+        background:
+          radial-gradient(circle at 20% 80%, oklch(70% 0.25 300 / 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, oklch(75% 0.2 195 / 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 50% 50%, oklch(80% 0.18 85 / 0.08) 0%, transparent 70%);
+      }
+
+      /* Counter animation */
+      @keyframes count-up {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .counter { animation: count-up 0.6s ease-out forwards; }
+
+      /* Pulse ring effect */
+      @keyframes pulse-ring {
+        0% { transform: scale(0.95); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+        100% { transform: scale(0.95); opacity: 1; }
+      }
+      .pulse-ring { animation: pulse-ring 2s ease-in-out infinite; }
+    </style>
+  </head>
+  <body class="bg-base-100 min-h-screen">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-base-100/80 backdrop-blur-lg border-b border-base-200/50">
+      <div class="max-w-6xl mx-auto px-4 py-3 safe-top">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-3xl">🏰</span>
+            <span class="text-xl font-bold gradient-text">ChoreQuest</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="toggleTheme()"
+              class="btn btn-ghost btn-circle btn-sm"
+              aria-label="Toggle theme"
+            >
+              <svg class="size-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
+              </svg>
+              <svg class="size-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+              </svg>
+            </button>
+            <a href="/users/log-in" class="btn btn-ghost btn-sm hidden sm:flex">Log In</a>
+            <a href="/users/register" class="btn btn-primary btn-sm">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="relative min-h-screen flex items-center justify-center hero-bg overflow-hidden pt-20">
+        <!-- Floating decorative elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+          <span class="absolute top-[15%] left-[10%] text-5xl float-slow opacity-60">🧹</span>
+          <span class="absolute top-[25%] right-[15%] text-4xl float-medium opacity-60">⭐</span>
+          <span class="absolute bottom-[30%] left-[20%] text-5xl float-fast opacity-60">🎁</span>
+          <span class="absolute bottom-[20%] right-[10%] text-4xl float-slow opacity-60">🏆</span>
+          <span class="absolute top-[40%] left-[5%] text-3xl float-medium opacity-40">✨</span>
+          <span class="absolute top-[60%] right-[5%] text-3xl float-fast opacity-40">🦄</span>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center py-16">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-8 animate-fade-in">
+            <span class="size-2 bg-primary rounded-full pulse-ring"></span>
+            Making chores fun since 2025
+          </div>
+
+          <!-- Main headline -->
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-base-content mb-6 animate-slide-up">
+            Turn Chores Into
+            <span class="gradient-text block sm:inline"> Epic Adventures!</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-lg sm:text-xl text-base-content/70 mb-10 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 0.1s">
+            Kids earn points for completing tasks, unlock amazing rewards, and learn responsibility
+            - while parents get real help around the house.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up" style="animation-delay: 0.2s">
+            <a href="/users/register" class="btn btn-primary btn-lg gap-2 w-full sm:w-auto">
+              <span class="text-xl">🚀</span>
+              Start Your Quest - Free
+            </a>
+            <a href="#how-it-works" class="btn btn-ghost btn-lg gap-2 w-full sm:w-auto">
+              <span class="text-xl">📖</span>
+              See How It Works
+            </a>
+          </div>
+
+          <!-- Social proof -->
+          <div class="mt-12 flex flex-wrap justify-center gap-6 text-base-content/60 text-sm animate-fade-in" style="animation-delay: 0.3s">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">👨‍👩‍👧‍👦</span>
+              <span>500+ families</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg">✅</span>
+              <span>10,000+ chores completed</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg">⭐</span>
+              <span>4.9/5 rating</span>
+            </div>
+          </div>
+
+          <!-- Hero illustration -->
+          <div class="mt-16 flex justify-center gap-4 text-6xl sm:text-7xl md:text-8xl">
+            <span class="animate-bounce" style="animation-delay: 0s">🧹</span>
+            <span class="animate-bounce" style="animation-delay: 0.1s">⭐</span>
+            <span class="animate-bounce" style="animation-delay: 0.2s">🎁</span>
+            <span class="animate-bounce" style="animation-delay: 0.3s">🏆</span>
+            <span class="animate-bounce" style="animation-delay: 0.4s">🦄</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-24 bg-base-200/30">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="text-center mb-16 reveal">
+            <span class="inline-block text-4xl mb-4">🎯</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">How ChoreQuest Works</h2>
+            <p class="text-base-content/70 max-w-2xl mx-auto">
+              Three simple steps to transform your family's chore routine
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Step 1 -->
+            <div class="card bg-base-100 shadow-xl border border-base-200 reveal" style="transition-delay: 0.1s">
+              <div class="card-body text-center">
+                <div class="relative mx-auto mb-4">
+                  <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
+                    <span class="text-4xl">📋</span>
+                  </div>
+                  <div class="absolute -top-2 -right-2 w-8 h-8 bg-primary text-primary-content rounded-full flex items-center justify-center font-bold">
+                    1
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Parents Create Quests</h3>
+                <p class="text-base-content/70">
+                  Set up chores with point values, due dates, and optional recurring schedules.
+                  AI can suggest age-appropriate tasks!
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="card bg-base-100 shadow-xl border border-base-200 reveal" style="transition-delay: 0.2s">
+              <div class="card-body text-center">
+                <div class="relative mx-auto mb-4">
+                  <div class="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center">
+                    <span class="text-4xl">⚔️</span>
+                  </div>
+                  <div class="absolute -top-2 -right-2 w-8 h-8 bg-accent text-accent-content rounded-full flex items-center justify-center font-bold">
+                    2
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Kids Complete Quests</h3>
+                <p class="text-base-content/70">
+                  Children claim chores, get AI-powered step-by-step instructions, and mark tasks done when finished.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="card bg-base-100 shadow-xl border border-base-200 reveal" style="transition-delay: 0.3s">
+              <div class="card-body text-center">
+                <div class="relative mx-auto mb-4">
+                  <div class="w-20 h-20 rounded-full bg-secondary/10 flex items-center justify-center">
+                    <span class="text-4xl">🎁</span>
+                  </div>
+                  <div class="absolute -top-2 -right-2 w-8 h-8 bg-secondary text-secondary-content rounded-full flex items-center justify-center font-bold">
+                    3
+                  </div>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Everyone Wins!</h3>
+                <p class="text-base-content/70">
+                  Parents approve work (with bonus points!), kids redeem rewards from their wallet. The house stays clean!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="py-24">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="text-center mb-16 reveal">
+            <span class="inline-block text-4xl mb-4">✨</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">Why Families Love ChoreQuest</h2>
+            <p class="text-base-content/70 max-w-2xl mx-auto">
+              Packed with features to make chores fun and engaging
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="card bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 reveal-scale">
+              <div class="card-body">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="text-3xl">🤖</span>
+                  <h3 class="font-bold text-lg">AI Assistant</h3>
+                </div>
+                <p class="text-base-content/70">
+                  Get personalized chore suggestions and kid-friendly instructions powered by Claude AI.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="card bg-gradient-to-br from-accent/5 to-accent/10 border border-accent/20 reveal-scale" style="transition-delay: 0.1s">
+              <div class="card-body">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="text-3xl">⚡</span>
+                  <h3 class="font-bold text-lg">Real-Time Updates</h3>
+                </div>
+                <p class="text-base-content/70">
+                  See chore completions and point changes instantly. No refreshing needed!
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="card bg-gradient-to-br from-secondary/5 to-secondary/10 border border-secondary/20 reveal-scale" style="transition-delay: 0.2s">
+              <div class="card-body">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="text-3xl">🔥</span>
+                  <h3 class="font-bold text-lg">Streak Tracking</h3>
+                </div>
+                <p class="text-base-content/70">
+                  Build daily streaks for bonus points. Kids stay motivated to keep going!
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="card bg-gradient-to-br from-success/5 to-success/10 border border-success/20 reveal-scale" style="transition-delay: 0.3s">
+              <div class="card-body">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="text-3xl">🎒</span>
+                  <h3 class="font-bold text-lg">Virtual Wallet</h3>
+                </div>
+                <p class="text-base-content/70">
+                  Approved rewards go to kids' wallets. They choose when to spend them!
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="card bg-gradient-to-br from-info/5 to-info/10 border border-info/20 reveal-scale" style="transition-delay: 0.4s">
+              <div class="card-body">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="text-3xl">📅</span>
+                  <h3 class="font-bold text-lg">Calendar Sync</h3>
+                </div>
+                <p class="text-base-content/70">
+                  Subscribe to your chore calendar in Google Calendar, Apple Calendar, and more.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="card bg-gradient-to-br from-warning/5 to-warning/10 border border-warning/20 reveal-scale" style="transition-delay: 0.5s">
+              <div class="card-body">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="text-3xl">📱</span>
+                  <h3 class="font-bold text-lg">Mobile First</h3>
+                </div>
+                <p class="text-base-content/70">
+                  Beautiful on phones, tablets, and desktops. Works like a native app!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- For Parents / For Kids Section -->
+      <section class="py-24 bg-base-200/30">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="grid md:grid-cols-2 gap-12">
+            <!-- For Parents -->
+            <div class="reveal-left">
+              <div class="text-5xl mb-6">👨‍👩‍👧</div>
+              <h3 class="text-2xl font-bold mb-4">For Parents</h3>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <span class="text-success text-xl">✓</span>
+                  <span>Create custom chores with flexible scheduling</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-success text-xl">✓</span>
+                  <span>Set up meaningful rewards (screen time, allowance, treats)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-success text-xl">✓</span>
+                  <span>Review completions and award bonus points</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-success text-xl">✓</span>
+                  <span>Track each child's progress and history</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-success text-xl">✓</span>
+                  <span>Share family code to add kids instantly</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- For Kids -->
+            <div class="reveal-right">
+              <div class="text-5xl mb-6">🧒</div>
+              <h3 class="text-2xl font-bold mb-4">For Kids</h3>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <span class="text-accent text-xl">⭐</span>
+                  <span>Fun quest board to choose your adventures</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-accent text-xl">⭐</span>
+                  <span>AI helper explains each chore step-by-step</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-accent text-xl">⭐</span>
+                  <span>Level up and unlock achievements</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-accent text-xl">⭐</span>
+                  <span>Personal wallet to save and spend rewards</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-accent text-xl">⭐</span>
+                  <span>Compete with siblings on the leaderboard</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="py-24">
+        <div class="max-w-6xl mx-auto px-4">
+          <div class="text-center mb-16 reveal">
+            <span class="inline-block text-4xl mb-4">💬</span>
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4">What Families Say</h2>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="card bg-base-100 shadow-lg border border-base-200 reveal-scale">
+              <div class="card-body">
+                <div class="flex items-center gap-1 text-warning mb-3">
+                  <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                </div>
+                <p class="text-base-content/80 mb-4">
+                  "My kids actually ASK to do chores now! The point system makes it feel like a game."
+                </p>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    👩
+                  </div>
+                  <div>
+                    <p class="font-semibold text-sm">Sarah M.</p>
+                    <p class="text-xs text-base-content/60">Mom of 3</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card bg-base-100 shadow-lg border border-base-200 reveal-scale" style="transition-delay: 0.1s">
+              <div class="card-body">
+                <div class="flex items-center gap-1 text-warning mb-3">
+                  <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                </div>
+                <p class="text-base-content/80 mb-4">
+                  "The AI instructions are amazing. My 7-year-old learned to load the dishwasher properly!"
+                </p>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                    👨
+                  </div>
+                  <div>
+                    <p class="font-semibold text-sm">Marcus T.</p>
+                    <p class="text-xs text-base-content/60">Dad of 2</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card bg-base-100 shadow-lg border border-base-200 reveal-scale" style="transition-delay: 0.2s">
+              <div class="card-body">
+                <div class="flex items-center gap-1 text-warning mb-3">
+                  <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                </div>
+                <p class="text-base-content/80 mb-4">
+                  "Love that I can check my chores on my phone. The streak feature keeps me motivated!"
+                </p>
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+                    🧒
+                  </div>
+                  <div>
+                    <p class="font-semibold text-sm">Emma, age 10</p>
+                    <p class="text-xs text-base-content/60">ChoreQuest Champion</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing/CTA Section -->
+      <section class="py-24 bg-gradient-to-br from-primary/10 via-base-100 to-accent/10">
+        <div class="max-w-3xl mx-auto px-4 text-center reveal-scale">
+          <span class="inline-block text-6xl mb-6 animate-float">🏰</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4">Ready to Start Your Family's Adventure?</h2>
+          <p class="text-xl text-base-content/70 mb-8">
+            Join thousands of families making chores fun. Free to get started!
+          </p>
+
+          <div class="card bg-base-100 shadow-2xl border border-primary/20 max-w-md mx-auto mb-8">
+            <div class="card-body p-8">
+              <div class="badge badge-primary badge-lg mb-4">Free Forever</div>
+              <ul class="text-left space-y-3 mb-6">
+                <li class="flex items-center gap-2">
+                  <span class="text-success">✓</span>
+                  <span>Unlimited family members</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-success">✓</span>
+                  <span>Unlimited chores & rewards</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-success">✓</span>
+                  <span>AI-powered instructions</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-success">✓</span>
+                  <span>Calendar sync</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-success">✓</span>
+                  <span>Real-time updates</span>
+                </li>
+              </ul>
+              <a href="/users/register" class="btn btn-primary btn-lg btn-block gap-2">
+                <span class="text-xl">🚀</span>
+                Create Free Account
+              </a>
+            </div>
+          </div>
+
+          <p class="text-base-content/60 text-sm">
+            No credit card required. Set up in under 2 minutes.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-base-200 py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🏰</span>
+            <span class="font-bold">ChoreQuest</span>
+          </div>
+          <div class="flex gap-6 text-sm text-base-content/60">
+            <a href="/users/log-in" class="hover:text-primary">Log In</a>
+            <a href="/users/register" class="hover:text-primary">Sign Up</a>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="text-center text-base-content/60 text-sm">
+          <p>Built with Phoenix LiveView, Elixir, and Claude AI</p>
+          <p class="mt-1">© 2025 ChoreQuest. Making chores fun, one quest at a time.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Intersection Observer Script for reveal animations -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        });
+
+        reveals.forEach(el => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>

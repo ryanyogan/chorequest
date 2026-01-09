@@ -1,0 +1,1064 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/chorequest_web";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. You can update this file by fetching the latest version with:
+   curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui.js
+   Make sure to look at the daisyUI changelog: https://daisyui.com/docs/changelog/ */
+@plugin "../vendor/daisyui" {
+  themes: false;
+}
+
+/* ============================================================================
+   ChoreQuest Dark Theme - Magical Night Adventure
+   ============================================================================ */
+@plugin "../vendor/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  /* Deep space backgrounds */
+  --color-base-100: oklch(22% 0.02 280);
+  --color-base-200: oklch(18% 0.025 280);
+  --color-base-300: oklch(14% 0.02 280);
+  --color-base-content: oklch(95% 0.01 280);
+  /* Magical purple primary */
+  --color-primary: oklch(70% 0.25 300);
+  --color-primary-content: oklch(98% 0.01 300);
+  /* Golden secondary - for points and rewards */
+  --color-secondary: oklch(80% 0.18 85);
+  --color-secondary-content: oklch(20% 0.05 85);
+  /* Cyan accent - for streaks and special items */
+  --color-accent: oklch(75% 0.2 195);
+  --color-accent-content: oklch(15% 0.02 195);
+  --color-neutral: oklch(30% 0.03 280);
+  --color-neutral-content: oklch(95% 0.01 280);
+  --color-info: oklch(70% 0.15 240);
+  --color-info-content: oklch(98% 0.01 240);
+  /* Emerald success */
+  --color-success: oklch(72% 0.2 155);
+  --color-success-content: oklch(15% 0.02 155);
+  --color-warning: oklch(80% 0.18 85);
+  --color-warning-content: oklch(20% 0.05 85);
+  --color-error: oklch(65% 0.25 25);
+  --color-error-content: oklch(98% 0.01 25);
+  /* Rounded, friendly corners */
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* ============================================================================
+   ChoreQuest Light Theme - Sunny Adventure Day
+   ============================================================================ */
+@plugin "../vendor/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  /* Warm, inviting backgrounds */
+  --color-base-100: oklch(99% 0.005 90);
+  --color-base-200: oklch(97% 0.008 90);
+  --color-base-300: oklch(94% 0.01 90);
+  --color-base-content: oklch(25% 0.02 265);
+  /* Vibrant indigo primary */
+  --color-primary: oklch(55% 0.25 265);
+  --color-primary-content: oklch(98% 0.01 265);
+  /* Golden amber secondary - for points */
+  --color-secondary: oklch(78% 0.18 80);
+  --color-secondary-content: oklch(20% 0.05 80);
+  /* Fun purple accent */
+  --color-accent: oklch(62% 0.26 300);
+  --color-accent-content: oklch(98% 0.01 300);
+  --color-neutral: oklch(35% 0.02 265);
+  --color-neutral-content: oklch(98% 0 0);
+  --color-info: oklch(62% 0.2 240);
+  --color-info-content: oklch(98% 0.01 240);
+  /* Bright success green */
+  --color-success: oklch(68% 0.2 155);
+  --color-success-content: oklch(98% 0.01 155);
+  --color-warning: oklch(78% 0.18 80);
+  --color-warning-content: oklch(20% 0.05 80);
+  --color-error: oklch(62% 0.25 25);
+  --color-error-content: oklch(98% 0.01 25);
+  /* Large, friendly rounded corners */
+  --radius-selector: 0.625rem;
+  --radius-field: 0.875rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* ============================================================================
+   Custom Fonts & Base Styles
+   ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Fun font for headings in kid mode */
+.font-fun {
+  font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+}
+
+/* ============================================================================
+   Game-like Animations
+   ============================================================================ */
+
+/* Point earning celebration */
+@keyframes point-bounce {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.3) rotate(-5deg); }
+  50% { transform: scale(1.15) rotate(5deg); }
+  75% { transform: scale(1.25) rotate(-3deg); }
+}
+
+@keyframes point-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px oklch(80% 0.18 80 / 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px oklch(80% 0.18 80 / 0.9));
+  }
+}
+
+/* Level up celebration */
+@keyframes level-up {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  25% { transform: scale(1.5) rotate(-10deg); }
+  50% { transform: scale(1.3) rotate(10deg); }
+  75% { transform: scale(1.4) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* XP bar fill animation */
+@keyframes xp-fill {
+  from { width: var(--xp-from, 0%); }
+  to { width: var(--xp-to, 100%); }
+}
+
+/* Confetti explosion */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(150px) rotate(720deg) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Floating animation for rewards */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Sparkle effect */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+/* Shake for errors or attention */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Pulse glow for important items */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+}
+
+/* Slide animations */
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-down {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Fade animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-scale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Pop animation for new items */
+@keyframes pop-in {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Wiggle for fun interactions */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* Bounce in */
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.15); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================================
+   Animation Classes
+   ============================================================================ */
+
+.animate-point-bounce {
+  animation: point-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-point-glow {
+  animation: point-glow 2s ease-in-out infinite;
+}
+
+.animate-level-up {
+  animation: level-up 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.4s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.4s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.3s ease-out;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-wiggle-hover:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Staggered animation delays for lists */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* ============================================================================
+   Game UI Elements
+   ============================================================================ */
+
+/* XP Progress Bar */
+.xp-bar {
+  @apply relative h-4 rounded-full overflow-hidden;
+  background: linear-gradient(90deg,
+    oklch(90% 0.02 265) 0%,
+    oklch(85% 0.03 265) 100%
+  );
+}
+
+.xp-bar-fill {
+  @apply absolute inset-y-0 left-0 rounded-full transition-all duration-700 ease-out;
+  background: linear-gradient(90deg,
+    oklch(60% 0.25 265) 0%,
+    oklch(65% 0.28 280) 50%,
+    oklch(70% 0.25 300) 100%
+  );
+  box-shadow: 0 0 10px oklch(65% 0.25 280 / 0.5);
+}
+
+.xp-bar-shine {
+  @apply absolute inset-0 opacity-50;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+/* Dark mode XP bar */
+[data-theme="dark"] .xp-bar {
+  background: linear-gradient(90deg,
+    oklch(25% 0.02 280) 0%,
+    oklch(30% 0.03 280) 100%
+  );
+}
+
+[data-theme="dark"] .xp-bar-fill {
+  background: linear-gradient(90deg,
+    oklch(65% 0.25 300) 0%,
+    oklch(72% 0.22 280) 50%,
+    oklch(75% 0.2 195) 100%
+  );
+  box-shadow: 0 0 15px oklch(70% 0.25 300 / 0.6);
+}
+
+/* Level Badge */
+.level-badge {
+  @apply relative inline-flex items-center justify-center;
+  @apply w-14 h-14 rounded-full font-bold text-xl;
+  background: linear-gradient(135deg,
+    oklch(55% 0.25 265) 0%,
+    oklch(62% 0.26 300) 100%
+  );
+  color: white;
+  box-shadow:
+    0 4px 15px oklch(55% 0.25 265 / 0.4),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+.level-badge::before {
+  content: '';
+  @apply absolute inset-1 rounded-full;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 50%
+  );
+}
+
+[data-theme="dark"] .level-badge {
+  background: linear-gradient(135deg,
+    oklch(70% 0.25 300) 0%,
+    oklch(75% 0.2 195) 100%
+  );
+  box-shadow:
+    0 4px 20px oklch(70% 0.25 300 / 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Points display with glow */
+.points-display {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-full font-bold;
+  background: linear-gradient(135deg,
+    oklch(78% 0.18 80) 0%,
+    oklch(75% 0.2 70) 100%
+  );
+  color: oklch(20% 0.05 80);
+  box-shadow: 0 2px 10px oklch(78% 0.18 80 / 0.4);
+}
+
+[data-theme="dark"] .points-display {
+  background: linear-gradient(135deg,
+    oklch(80% 0.18 85) 0%,
+    oklch(75% 0.2 75) 100%
+  );
+  box-shadow: 0 2px 15px oklch(80% 0.18 85 / 0.5);
+}
+
+/* Streak fire effect */
+.streak-fire {
+  @apply relative inline-flex items-center gap-1 px-3 py-1 rounded-full font-semibold;
+  background: linear-gradient(135deg,
+    oklch(70% 0.25 40) 0%,
+    oklch(65% 0.28 25) 100%
+  );
+  color: white;
+}
+
+.streak-fire::after {
+  content: '🔥';
+  animation: float 1s ease-in-out infinite;
+}
+
+/* Achievement card */
+.achievement-card {
+  @apply relative p-4 rounded-2xl transition-all duration-300;
+  background: linear-gradient(135deg,
+    oklch(97% 0.01 265 / 0.8) 0%,
+    oklch(95% 0.015 280 / 0.8) 100%
+  );
+  border: 1px solid oklch(90% 0.02 265);
+}
+
+.achievement-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 30px oklch(50% 0.1 265 / 0.15);
+}
+
+.achievement-card.locked {
+  filter: grayscale(0.8);
+  opacity: 0.6;
+}
+
+.achievement-card.unlocked {
+  animation: pop-in 0.5s ease-out;
+}
+
+[data-theme="dark"] .achievement-card {
+  background: linear-gradient(135deg,
+    oklch(25% 0.02 280 / 0.9) 0%,
+    oklch(22% 0.025 290 / 0.9) 100%
+  );
+  border-color: oklch(35% 0.03 280);
+}
+
+/* Reward card with sparkle effect */
+.reward-card-fancy {
+  @apply relative overflow-hidden rounded-2xl transition-all duration-300;
+  background: linear-gradient(135deg,
+    oklch(98% 0.005 90) 0%,
+    oklch(96% 0.01 80) 100%
+  );
+}
+
+.reward-card-fancy::before {
+  content: '';
+  @apply absolute -inset-1 opacity-0 transition-opacity duration-300;
+  background: linear-gradient(45deg,
+    oklch(78% 0.18 80) 0%,
+    oklch(62% 0.26 300) 50%,
+    oklch(75% 0.2 195) 100%
+  );
+  filter: blur(15px);
+  z-index: -1;
+}
+
+.reward-card-fancy:hover::before {
+  opacity: 0.5;
+}
+
+.reward-card-fancy:hover {
+  transform: translateY(-5px);
+}
+
+[data-theme="dark"] .reward-card-fancy {
+  background: linear-gradient(135deg,
+    oklch(25% 0.02 280) 0%,
+    oklch(22% 0.025 290) 100%
+  );
+}
+
+/* ============================================================================
+   Skeleton Loading
+   ============================================================================ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    oklch(94% 0.006 264) 25%,
+    oklch(97% 0.003 264) 50%,
+    oklch(94% 0.006 264) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(
+    90deg,
+    oklch(25% 0.02 280) 25%,
+    oklch(30% 0.025 280) 50%,
+    oklch(25% 0.02 280) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* ============================================================================
+   Interactive Elements
+   ============================================================================ */
+
+/* Card hover effects */
+.card-hover {
+  @apply transition-all duration-300 ease-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 40px oklch(50% 0.05 265 / 0.1),
+    0 8px 16px oklch(50% 0.05 265 / 0.08);
+}
+
+[data-theme="dark"] .card-hover:hover {
+  box-shadow:
+    0 20px 40px oklch(0% 0 0 / 0.4),
+    0 8px 16px oklch(0% 0 0 / 0.3);
+}
+
+/* Button with fun press effect */
+.btn-fun {
+  @apply transition-all duration-150;
+  transform-style: preserve-3d;
+}
+
+.btn-fun:hover {
+  transform: translateY(-2px);
+}
+
+.btn-fun:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Glowing button */
+.btn-glow {
+  @apply relative overflow-hidden;
+}
+
+.btn-glow::after {
+  content: '';
+  @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+  background: radial-gradient(circle at center,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 70%
+  );
+}
+
+.btn-glow:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================================
+   Layout Helpers
+   ============================================================================ */
+
+/* Smooth page transitions for LiveView navigation */
+.phx-connected .phx-page-loading {
+  opacity: 0.7;
+  transition: opacity 0.3s ease-out;
+}
+
+/* Mobile bottom navigation safe area */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: oklch(99% 0.005 90 / 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid oklch(90% 0.01 265 / 0.3);
+}
+
+[data-theme="dark"] .glass {
+  background: oklch(22% 0.02 280 / 0.7);
+  border-color: oklch(40% 0.03 280 / 0.3);
+}
+
+/* ============================================================================
+   Custom Scrollbar
+   ============================================================================ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(95% 0.005 265);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,
+    oklch(75% 0.02 265) 0%,
+    oklch(70% 0.025 265) 100%
+  );
+  border-radius: 5px;
+  border: 2px solid oklch(95% 0.005 265);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg,
+    oklch(65% 0.03 265) 0%,
+    oklch(60% 0.035 265) 100%
+  );
+}
+
+[data-theme="dark"]::-webkit-scrollbar-track {
+  background: oklch(20% 0.02 280);
+}
+
+[data-theme="dark"]::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,
+    oklch(40% 0.03 280) 0%,
+    oklch(35% 0.035 280) 100%
+  );
+  border-color: oklch(20% 0.02 280);
+}
+
+/* ============================================================================
+   Confetti Effect Container
+   ============================================================================ */
+.confetti-container {
+  @apply fixed inset-0 pointer-events-none z-50 overflow-hidden;
+}
+
+.confetti-piece {
+  @apply absolute w-3 h-3 rounded-sm;
+  animation: confetti-fall 1.5s ease-out forwards;
+}
+
+/* ============================================================================
+   Fun Background Patterns
+   ============================================================================ */
+.bg-dots {
+  background-image: radial-gradient(
+    oklch(90% 0.01 265) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+[data-theme="dark"] .bg-dots {
+  background-image: radial-gradient(
+    oklch(30% 0.02 280) 1px,
+    transparent 1px
+  );
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(oklch(92% 0.008 265) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(92% 0.008 265) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+[data-theme="dark"] .bg-grid {
+  background-image:
+    linear-gradient(oklch(28% 0.02 280) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(28% 0.02 280) 1px, transparent 1px);
+}
+
+/* ============================================================================
+   Mobile-First Design - iPhone 16/17 Optimizations
+   ============================================================================ */
+
+/* Safe area padding for notches and home indicator */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-left {
+  padding-left: env(safe-area-inset-left, 0);
+}
+
+.safe-right {
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* Full height accounting for browser chrome */
+.min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height - accounts for browser chrome */
+}
+
+.h-screen-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Touch-friendly tap targets (Apple recommends 44x44pt minimum) */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Larger buttons on mobile */
+@media (max-width: 639px) {
+  .btn {
+    min-height: 2.75rem; /* 44px */
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .btn-sm {
+    min-height: 2.25rem; /* 36px */
+  }
+
+  .btn-xs {
+    min-height: 2rem; /* 32px */
+  }
+
+  /* Larger form inputs on mobile */
+  .input, .select, .textarea {
+    min-height: 2.75rem;
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  /* Bottom nav spacing */
+  .btm-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    height: calc(4rem + env(safe-area-inset-bottom, 0));
+  }
+
+  .btm-nav > * {
+    padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* Responsive typography */
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Mobile card styling */
+@media (max-width: 639px) {
+  .card {
+    border-radius: 1rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+/* ============================================================================
+   Desktop Responsive Enhancements
+   ============================================================================ */
+
+/* Desktop sidebar navigation */
+@media (min-width: 768px) {
+  .desktop-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5rem;
+    background: var(--fallback-b1, oklch(var(--b1)));
+    border-right: 1px solid var(--fallback-b2, oklch(var(--b2)));
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0;
+  }
+
+  .desktop-sidebar-push {
+    margin-left: 5rem;
+  }
+}
+
+/* Wide desktop view */
+@media (min-width: 1280px) {
+  .container-wide {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Desktop hover states */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    transition: transform 0.2s ease-out;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px oklch(55% 0.25 265 / 0.3);
+  }
+
+  [data-theme="dark"] .hover-glow:hover {
+    box-shadow: 0 0 25px oklch(70% 0.25 300 / 0.4);
+  }
+}
+
+/* ============================================================================
+   Landscape Mode Optimizations
+   ============================================================================ */
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Compact header in landscape */
+  header {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Hide bottom nav in landscape on small screens */
+  .btm-nav {
+    display: none;
+  }
+
+  /* Smaller cards */
+  .card-body {
+    padding: 0.75rem;
+  }
+}
+
+/* ============================================================================
+   Reduced Motion Support
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-float,
+  .animate-sparkle,
+  .animate-wiggle,
+  .animate-bounce-in,
+  .animate-pulse-glow {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   High Contrast Mode Support
+   ============================================================================ */
+@media (prefers-contrast: high) {
+  .card {
+    border-width: 2px;
+  }
+
+  .btn {
+    border-width: 2px;
+  }
+
+  .badge {
+    border-width: 2px;
+  }
+}
+
+/* ============================================================================
+   Print Styles
+   ============================================================================ */
+@media print {
+  .btm-nav,
+  .btn,
+  header {
+    display: none;
+  }
+
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
+
+/* ============================================================================
+   iOS Specific Fixes
+   ============================================================================ */
+/* Prevent iOS tap highlight */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scrolling with momentum on iOS */
+.scroll-smooth-ios {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* Fix position:fixed on iOS */
+.fixed-ios {
+  position: fixed;
+  transform: translateZ(0);
+}
+
+/* Prevent text size adjust on orientation change */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Fix input zoom on iOS */
+@supports (-webkit-touch-callout: none) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* ============================================================================
+   Custom Utilities
+   ============================================================================ */
+
+/* Text balance for better readability */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Truncate text with ellipsis */
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Aspect ratio helpers */
+.aspect-card {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-reward {
+  aspect-ratio: 3 / 4;
+}
+
+/* Focus visible for keyboard navigation */
+.focus-ring:focus-visible {
+  outline: 2px solid oklch(55% 0.25 265);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .focus-ring:focus-visible {
+  outline-color: oklch(70% 0.25 300);
+}
+
+/* ============================================================================
+   Smooth Page Transitions
+   ============================================================================ */
+.page-enter {
+  animation: page-slide-in 0.3s ease-out;
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading states */
+.loading-page {
+  opacity: 0.7;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
