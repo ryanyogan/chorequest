@@ -125,23 +125,23 @@ export function PetDisplay({ name, species, stage, happiness, hunger, xp, onFeed
       <div className="flex gap-3">
         <button
           onClick={() => onFeed("basic")}
-          className="px-3 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-white text-sm font-bold transition-colors flex flex-col items-center"
+          className="px-4 py-3 rounded-xl bg-gray-700 hover:bg-gray-600 active:bg-gray-500 text-white text-sm font-bold transition-colors flex flex-col items-center min-w-[60px]"
         >
-          <span>&#127856;</span>
+          <span className="text-lg">&#127856;</span>
           <span className="text-[10px] text-amber-400">5g</span>
         </button>
         <button
           onClick={() => onFeed("gourmet")}
-          className="px-3 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-sm font-bold transition-colors flex flex-col items-center"
+          className="px-4 py-3 rounded-xl bg-blue-700 hover:bg-blue-600 active:bg-blue-500 text-white text-sm font-bold transition-colors flex flex-col items-center min-w-[60px]"
         >
-          <span>&#127869;</span>
+          <span className="text-lg">&#127869;</span>
           <span className="text-[10px] text-amber-400">20g</span>
         </button>
         <button
           onClick={() => onFeed("golden")}
-          className="px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-sm font-bold transition-colors flex flex-col items-center"
+          className="px-4 py-3 rounded-xl bg-amber-700 hover:bg-amber-600 active:bg-amber-500 text-white text-sm font-bold transition-colors flex flex-col items-center min-w-[60px]"
         >
-          <span>&#127822;</span>
+          <span className="text-lg">&#127822;</span>
           <span className="text-[10px] text-amber-400">50g</span>
         </button>
       </div>

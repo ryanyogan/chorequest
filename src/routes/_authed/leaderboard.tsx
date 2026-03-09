@@ -39,32 +39,32 @@ function LeaderboardPage() {
 
       {/* Podium for top 3 */}
       {leaderboard.length >= 3 && (
-        <div className="flex items-end justify-center gap-4 py-6">
+        <div className="flex items-end justify-center gap-2 sm:gap-4 py-6">
           {/* 2nd place */}
-          <div className="text-center">
-            <div className="text-3xl mb-2">{classEmojis[leaderboard[1].className]}</div>
-            <div className="bg-gray-400/20 border border-gray-400/30 rounded-t-xl px-6 py-4 w-24">
-              <div className="text-2xl">{rankEmojis[1]}</div>
+          <div className="text-center flex-1 max-w-[100px] sm:max-w-none sm:flex-none">
+            <div className="text-2xl sm:text-3xl mb-2">{classEmojis[leaderboard[1].className]}</div>
+            <div className="bg-gray-400/20 border border-gray-400/30 rounded-t-xl px-2 sm:px-6 py-3 sm:py-4">
+              <div className="text-xl sm:text-2xl">{rankEmojis[1]}</div>
             </div>
-            <div className="text-xs font-bold text-gray-300 mt-1">{leaderboard[1].characterName}</div>
+            <div className="text-[10px] sm:text-xs font-bold text-gray-300 mt-1 truncate">{leaderboard[1].characterName}</div>
             <div className="text-[10px] text-gray-500">Lv.{leaderboard[1].level}</div>
           </div>
           {/* 1st place */}
-          <div className="text-center">
-            <div className="text-4xl mb-2">{classEmojis[leaderboard[0].className]}</div>
-            <div className="bg-amber-500/20 border border-amber-400/30 rounded-t-xl px-8 py-6 w-28">
-              <div className="text-3xl">{rankEmojis[0]}</div>
+          <div className="text-center flex-1 max-w-[110px] sm:max-w-none sm:flex-none">
+            <div className="text-3xl sm:text-4xl mb-2">{classEmojis[leaderboard[0].className]}</div>
+            <div className="bg-amber-500/20 border border-amber-400/30 rounded-t-xl px-3 sm:px-8 py-4 sm:py-6">
+              <div className="text-2xl sm:text-3xl">{rankEmojis[0]}</div>
             </div>
-            <div className="text-xs font-bold text-amber-400 mt-1">{leaderboard[0].characterName}</div>
+            <div className="text-[10px] sm:text-xs font-bold text-amber-400 mt-1 truncate">{leaderboard[0].characterName}</div>
             <div className="text-[10px] text-gray-500">Lv.{leaderboard[0].level}</div>
           </div>
           {/* 3rd place */}
-          <div className="text-center">
-            <div className="text-3xl mb-2">{classEmojis[leaderboard[2].className]}</div>
-            <div className="bg-amber-700/20 border border-amber-700/30 rounded-t-xl px-6 py-3 w-24">
-              <div className="text-2xl">{rankEmojis[2]}</div>
+          <div className="text-center flex-1 max-w-[100px] sm:max-w-none sm:flex-none">
+            <div className="text-2xl sm:text-3xl mb-2">{classEmojis[leaderboard[2].className]}</div>
+            <div className="bg-amber-700/20 border border-amber-700/30 rounded-t-xl px-2 sm:px-6 py-2 sm:py-3">
+              <div className="text-xl sm:text-2xl">{rankEmojis[2]}</div>
             </div>
-            <div className="text-xs font-bold text-amber-600 mt-1">{leaderboard[2].characterName}</div>
+            <div className="text-[10px] sm:text-xs font-bold text-amber-600 mt-1 truncate">{leaderboard[2].characterName}</div>
             <div className="text-[10px] text-gray-500">Lv.{leaderboard[2].level}</div>
           </div>
         </div>

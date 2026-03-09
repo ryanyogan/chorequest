@@ -179,6 +179,53 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* === Hide scrollbar utility (for mobile nav) === */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* === Mobile touch optimizations === */
+@media (hover: none) and (pointer: coarse) {
+  /* Prevent iOS zoom on input focus (inputs must be 16px+) */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Improve tap targets */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Disable hover effects on touch devices */
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+
+  /* Faster touch response */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* === Prevent pull-to-refresh interference === */
+body {
+  overscroll-behavior-y: contain;
+}
+
+/* === Mobile-first content padding for notched devices === */
+@supports (padding: max(0px)) {
+  .safe-area-sides {
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+  }
+}
+
 /* === Scrollbar styling === */
 ::-webkit-scrollbar {
   width: 6px;

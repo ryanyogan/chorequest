@@ -51,7 +51,7 @@ function AuthedLayout() {
 
       {/* Main content area */}
       <main className="pt-16 md:pl-20 pb-20 md:pb-4">
-        <div className="max-w-4xl mx-auto px-4 py-6">
+        <div className="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
           <Outlet />
         </div>
       </main>

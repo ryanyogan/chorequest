@@ -34,8 +34,8 @@ function BossBattle() {
       {boss ? (
         <div className="space-y-6">
           {/* Boss display */}
-          <div className="bg-red-950/30 backdrop-blur rounded-3xl border border-red-500/30 p-6 shadow-xl text-center">
-            <div className="text-7xl mb-4 animate-bounce">{boss.bossEmoji}</div>
+          <div className="bg-red-950/30 backdrop-blur rounded-3xl border border-red-500/30 p-4 sm:p-6 shadow-xl text-center">
+            <div className="text-5xl sm:text-7xl mb-4 animate-bounce">{boss.bossEmoji}</div>
             <h2 className="text-2xl font-black text-red-400 mb-2">{boss.bossName}</h2>
             <HealthBar
               currentHp={boss.currentHp}

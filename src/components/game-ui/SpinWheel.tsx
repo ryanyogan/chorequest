@@ -95,7 +95,7 @@ export function SpinWheel({ onSpin, disabled }: SpinWheelProps) {
         {/* Wheel */}
         <div
           ref={wheelRef}
-          className="w-72 h-72 rounded-full border-4 border-amber-400 shadow-xl shadow-amber-400/30 relative overflow-hidden"
+          className="w-56 h-56 sm:w-72 sm:h-72 rounded-full border-4 border-amber-400 shadow-xl shadow-amber-400/30 relative overflow-hidden"
           style={{
             background: `conic-gradient(${segments
               .map((s, i) => `${s.color} ${i * segmentAngle}deg ${(i + 1) * segmentAngle}deg`)

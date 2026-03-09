@@ -54,7 +54,7 @@ export function WorldMap({ zones = defaultZones, onZoneClick, currentZone }: Wor
   }, []);
 
   return (
-    <div ref={mapRef} className="relative w-full aspect-[4/3] bg-gradient-to-b from-indigo-950 via-purple-950 to-gray-950 rounded-3xl border border-purple-500/20 overflow-hidden shadow-2xl">
+    <div ref={mapRef} className="relative w-full aspect-square sm:aspect-[4/3] bg-gradient-to-b from-indigo-950 via-purple-950 to-gray-950 rounded-3xl border border-purple-500/20 overflow-hidden shadow-2xl">
       {/* Stars background */}
       <div className="absolute inset-0 opacity-30">
         {Array.from({ length: 30 }).map((_, i) => (
@@ -102,14 +102,14 @@ export function WorldMap({ zones = defaultZones, onZoneClick, currentZone }: Wor
         >
           {/* Glow ring */}
           <div
-            className={`w-16 h-16 rounded-full flex items-center justify-center border-2 shadow-lg ${
+            className={`w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center border-2 shadow-lg ${
               currentZone === zone.id
                 ? "border-amber-400 shadow-amber-400/30 animate-pulse"
                 : "border-white/20 group-hover:border-white/50"
             }`}
             style={{ backgroundColor: `${zone.color}20`, borderColor: zone.color }}
           >
-            <span className="text-2xl">{zone.emoji}</span>
+            <span className="text-lg sm:text-2xl">{zone.emoji}</span>
           </div>
 
           {/* Zone label */}

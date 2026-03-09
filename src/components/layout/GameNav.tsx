@@ -10,6 +10,7 @@ const navItems = [
   { path: "/achievements", label: "Badges", emoji: "\uD83C\uDFC6" },
   { path: "/pet", label: "Pet", emoji: "\uD83D\uDC3E" },
   { path: "/leaderboard", label: "Ranks", emoji: "\uD83D\uDCC8" },
+  { path: "/settings", label: "Settings", emoji: "\u2699\uFE0F" },
 ];
 
 const parentNavItems = [
@@ -17,6 +18,7 @@ const parentNavItems = [
   { path: "/quest-board", label: "Chores", emoji: "\uD83D\uDCDC" },
   { path: "/boss-battle", label: "Boss", emoji: "\u2694\uFE0F" },
   { path: "/leaderboard", label: "Ranks", emoji: "\uD83D\uDCC8" },
+  { path: "/settings", label: "Settings", emoji: "\u2699\uFE0F" },
 ];
 
 interface GameNavProps {
@@ -50,19 +52,19 @@ export function GameNav({ role }: GameNavProps) {
         })}
       </nav>
 
-      {/* Mobile bottom nav */}
+      {/* Mobile bottom nav - horizontally scrollable to show all items */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-gray-900/95 backdrop-blur border-t border-purple-500/20 z-30 safe-area-bottom">
-        <div className="flex items-center justify-around px-2 py-1">
-          {items.slice(0, 5).map((item) => {
+        <div className="flex items-center overflow-x-auto scrollbar-hide px-1 py-1 gap-1">
+          {items.map((item) => {
             const isActive = location.pathname === item.path;
             return (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`flex flex-col items-center gap-0.5 p-1.5 rounded-xl min-w-[48px] transition-all ${
+                className={`flex flex-col items-center gap-0.5 p-1.5 rounded-xl min-w-[56px] flex-shrink-0 transition-all ${
                   isActive
-                    ? "text-purple-400"
-                    : "text-gray-500"
+                    ? "text-purple-400 bg-purple-500/15"
+                    : "text-gray-500 active:text-gray-300"
                 }`}
               >
                 <span className="text-lg">{item.emoji}</span>

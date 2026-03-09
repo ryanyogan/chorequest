@@ -85,25 +85,25 @@ function QuestBoard() {
 
       {/* Create form */}
       {showCreate && (
-        <div className="bg-gray-900/80 backdrop-blur rounded-2xl border border-green-500/20 p-6 space-y-4">
+        <div className="bg-gray-900/80 backdrop-blur rounded-2xl border border-green-500/20 p-4 sm:p-6 space-y-4">
           <h3 className="font-bold text-white">Create a New Quest</h3>
           <input type="text" placeholder="Quest title..." value={newChore.title}
             onChange={(e) => setNewChore({ ...newChore, title: e.target.value })}
-            className="w-full px-4 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white" />
+            className="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 text-white text-base" />
           <textarea placeholder="Description (optional)" value={newChore.description}
             onChange={(e) => setNewChore({ ...newChore, description: e.target.value })}
-            className="w-full px-4 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white h-20" />
-          <div className="grid grid-cols-3 gap-3">
+            className="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 text-white h-20 text-base" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="text-xs text-gray-400">Points</label>
               <input type="number" value={newChore.points} min={1} max={1000}
                 onChange={(e) => setNewChore({ ...newChore, points: parseInt(e.target.value) || 10 })}
-                className="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white" />
+                className="w-full px-3 py-3 sm:py-2 rounded-xl bg-gray-800 border border-gray-700 text-white text-base" />
             </div>
             <div>
               <label className="text-xs text-gray-400">Rarity</label>
               <select value={newChore.rarity} onChange={(e) => setNewChore({ ...newChore, rarity: e.target.value as any })}
-                className="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+                className="w-full px-3 py-3 sm:py-2 rounded-xl bg-gray-800 border border-gray-700 text-white text-base">
                 <option value="common">Common</option>
                 <option value="rare">Rare</option>
                 <option value="epic">Epic</option>
@@ -113,7 +113,7 @@ function QuestBoard() {
             <div>
               <label className="text-xs text-gray-400">Zone</label>
               <select value={newChore.zone} onChange={(e) => setNewChore({ ...newChore, zone: e.target.value as any })}
-                className="w-full px-3 py-2 rounded-xl bg-gray-800 border border-gray-700 text-white">
+                className="w-full px-3 py-3 sm:py-2 rounded-xl bg-gray-800 border border-gray-700 text-white text-base">
                 <option value="general">General</option>
                 <option value="kitchen">Kitchen</option>
                 <option value="bathroom">Bathroom</option>
@@ -124,10 +124,10 @@ function QuestBoard() {
           </div>
           <div className="flex gap-3">
             <button onClick={handleCreate}
-              className="px-6 py-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold">
+              className="flex-1 sm:flex-none px-6 py-3 sm:py-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold active:from-green-600 active:to-emerald-700">
               Create Quest
             </button>
-            <button onClick={() => setShowCreate(false)} className="px-6 py-2 rounded-xl bg-gray-800 text-gray-400 font-bold">
+            <button onClick={() => setShowCreate(false)} className="flex-1 sm:flex-none px-6 py-3 sm:py-2 rounded-xl bg-gray-800 text-gray-400 font-bold active:bg-gray-700">
               Cancel
             </button>
           </div>

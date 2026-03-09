@@ -21,11 +21,11 @@ export function ComboCounter({ combo, streak }: ComboCounterProps) {
   }, [combo]);
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
       {combo > 1 && (
         <div
           ref={comboRef}
-          className={`combo-badge px-3 py-1 rounded-full font-black text-sm ${
+          className={`combo-badge px-2 sm:px-3 py-1 rounded-full font-black text-xs sm:text-sm ${
             combo >= 3
               ? "bg-red-500 text-white animate-pulse"
               : combo >= 2
@@ -37,9 +37,9 @@ export function ComboCounter({ combo, streak }: ComboCounterProps) {
         </div>
       )}
       {streak > 0 && (
-        <div className="flex items-center gap-1 text-orange-400">
-          <span className="text-lg">&#128293;</span>
-          <span className="font-bold text-sm">{streak} day streak</span>
+        <div className="flex items-center gap-1 text-orange-400 bg-orange-500/10 px-2 sm:px-3 py-1 rounded-full border border-orange-500/30">
+          <span className="text-xs sm:text-lg">&#128293;</span>
+          <span className="font-bold text-xs sm:text-sm">{streak}</span>
         </div>
       )}
     </div>

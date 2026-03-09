@@ -40,7 +40,7 @@ function WorldMapPage() {
         zones={zones}
         onZoneClick={(zoneId) => navigate({ to: "/quest-board", search: { zone: zoneId } as any })}
       />
-      <div className="grid grid-cols-5 gap-2 text-center">
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 text-center">
         {zones.map((z) => (
           <div key={z.id} className="bg-gray-900/60 rounded-xl p-2">
             <div className="text-lg">{z.emoji}</div>

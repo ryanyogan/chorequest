@@ -27,8 +27,8 @@ export function HUD({
 }: HUDProps) {
   return (
     <div className="hud-container fixed top-0 left-0 right-0 z-40 pointer-events-none">
-      <div className="mx-auto max-w-4xl px-4 pt-2 pointer-events-auto">
-        <div className="bg-gray-900/90 backdrop-blur-md rounded-2xl border border-purple-500/20 px-4 py-2 flex items-center gap-4 shadow-xl">
+      <div className="mx-auto max-w-4xl px-2 sm:px-4 pt-2 pointer-events-auto">
+        <div className="bg-gray-900/90 backdrop-blur-md rounded-2xl border border-purple-500/20 px-2 sm:px-4 py-2 flex items-center gap-2 sm:gap-4 shadow-xl">
           {/* Character info */}
           <div className="flex items-center gap-2 flex-shrink-0">
             <LevelBadge level={level} size="sm" />
@@ -50,9 +50,9 @@ export function HUD({
           </div>
 
           {/* Gold */}
-          <div className="flex items-center gap-1 flex-shrink-0 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
-            <span className="text-amber-400">&#129689;</span>
-            <span className="font-bold text-amber-400 text-sm">{gold}</span>
+          <div className="flex items-center gap-1 flex-shrink-0 bg-amber-500/10 px-2 sm:px-3 py-1 rounded-full border border-amber-500/30">
+            <span className="text-amber-400 text-xs sm:text-base">&#129689;</span>
+            <span className="font-bold text-amber-400 text-xs sm:text-sm">{gold}</span>
           </div>
 
           {/* Streak */}
